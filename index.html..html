@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#171020">
+<title>Не надо ❤️</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:20px;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;background:radial-gradient(ellipse at 15% 10%,#ff75ae66,transparent 34%),radial-gradient(ellipse at 90% 85%,#9275ff55,transparent 35%),linear-gradient(145deg,#171020,#43213d 55%,#151020)}
+.card{width:min(600px,100%);padding:clamp(26px,7vw,50px) 22px;text-align:center;border:1px solid #ffffff45;border-radius:34px;background:linear-gradient(145deg,#ffffff30,#ffffff0d 55%,#ffffff19);box-shadow:inset 0 1px 1px #ffffff66,0 25px 80px #0008;-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%)}
+.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#ffd5e4}.heart{font-size:40px;margin:20px 0 8px;text-shadow:0 0 24px #ff91bd}h1{font-size:clamp(50px,12vw,76px);letter-spacing:-.06em;margin:0;color:#fff1f6}.sub{font-size:15px;line-height:1.6;color:#ffe5efc9;margin:15px auto 26px}
+.panel{padding:22px 15px 18px;border-radius:25px;background:#ffffff16;border:1px solid #ffffff2b}.label{font-size:10px;letter-spacing:.18em;color:#f5c5d8}.count{font-size:clamp(44px,11vw,64px);font-weight:760;letter-spacing:-.05em;font-variant-numeric:tabular-nums;margin:10px 0;color:#fff}.phrase{font:italic 18px Georgia,serif;color:#ffd1e2}.track{height:7px;background:#ffffff25;border-radius:99px;margin:20px 0 8px;overflow:hidden}.bar{height:100%;width:0;background:linear-gradient(90deg,#ff70a8,#ffe0eb);box-shadow:0 0 15px #ff8dbb}.meta{display:flex;justify-content:space-between;font-size:11px;color:#f7cddd}.buttons{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:20px}button{border-radius:99px;padding:14px 20px;font-size:14px;font-weight:700;border:1px solid #ffffff44;cursor:pointer}button:disabled{opacity:.45}.primary{color:#54233b;background:linear-gradient(145deg,#fff0f5,#ff9fc4);box-shadow:inset 0 1px 1px #fff,0 8px 24px #ff82ad44}.secondary{color:#fff;background:#ffffff16}.status{min-height:42px;margin:18px auto 0;color:#ffe7ef;font-size:13px;line-height:1.5}.foot{margin-top:18px;font-size:10px;letter-spacing:.1em;color:#ffe5ef88}
+.float{position:fixed;bottom:-35px;left:var(--x);font-size:var(--s);pointer-events:none;animation:up var(--d) linear forwards}@keyframes up{0%{transform:translateY(0);opacity:0}15%{opacity:.7}100%{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+</style>
+</head>
+<body><main class="card">
+<div class="kicker">маленькое послание для тебя</div><div class="heart">♡</div><h1>Не надо</h1>
+<p class="sub">Ты попросила повторить эти слова миллион раз.<br>Я выполню обещание — слово за словом. 💗</p>
+<section class="panel"><div class="label">МОЁ УПРЯМСТВО В ЦИФРАХ</div><div class="count" id="count">0</div><div class="phrase">не надо</div><div class="track"><div class="bar" id="bar"></div></div><div class="meta"><span id="pct">0%</span><span>1 000 000</span></div></section>
+<div class="buttons"><button class="primary" id="start">Начать миллион ❤️</button><button class="secondary" id="pause" disabled>Пауза</button><button class="secondary" id="reset">Сначала ↻</button></div>
+<div class="status" id="status">Каждое число прибавляется отдельно ✨</div><div class="foot">СДЕЛАНО С ТЕПЛОМ И ЧУТОЧКОЙ УПРЯМСТВА</div>
+</main>
+<script>
+(()=>{
+ const TOTAL=1000000;
+ const STEP=1;             // ВАЖНО: строго +1 за шаг
+ const INTERVAL_MS=1;      // быстрый режим; экран может обновлять картинку реже
+ let value=0, timer=null, running=false;
+ const $=id=>document.getElementById(id);
+ const count=$('count'),bar=$('bar'),pct=$('pct'),start=$('start'),pause=$('pause'),reset=$('reset'),status=$('status');
+ const fmt=n=>n.toLocaleString('ru-RU');
+ function draw(){count.textContent=fmt(value);bar.style.width=(value/TOTAL*100)+'%';pct.textContent=(value/TOTAL*100).toFixed(2).replace('.',',')+'%'}
+ function stop(){if(timer!==null){clearInterval(timer);timer=null}running=false}
+ function tick(){
+   if(!running)return;
+   value += STEP;                 // никогда не прибавляет 1000
+   draw();
+   if(value>=TOTAL){stop();start.disabled=false;start.textContent='Повторить миллион 💞';pause.disabled=true;status.textContent='Миллион раз готово! Пусть у тебя будет миллион поводов улыбаться ❤️'}
+ }
+ start.addEventListener('click',()=>{
+   if(running)return;
+   if(value>=TOTAL){value=0;draw()}
+   running=true;start.disabled=true;start.textContent='Считаем…';pause.disabled=false;
+   status.textContent='Считаю по одному: +1, +1, +1… 💗';
+   timer=setInterval(tick,INTERVAL_MS);
+ });
+ pause.addEventListener('click',()=>{
+   if(!running)return;stop();start.disabled=false;start.textContent='Продолжить ❤️';pause.disabled=true;
+   status.textContent='Пауза. Продолжим с того же числа.';
+ });
+ reset.addEventListener('click',()=>{
+   stop();value=0;draw();start.disabled=false;start.textContent='Начать миллион ❤️';pause.disabled=true;
+   status.textContent='Начнём сначала — слово за словом 💕';
+ });
+ function heart(){const h=document.createElement('span');h.className='float';h.textContent=['♡','♥','✦','💗'][Math.floor(Math.random()*4)];h.style.setProperty('--x',Math.random()*100+'vw');h.style.setProperty('--s',(14+Math.random()*18)+'px');h.style.setProperty('--d',(8+Math.random()*7)+'s');document.body.appendChild(h);setTimeout(()=>h.remove(),16000)}
+ setInterval(heart,850);draw();
+})();
+</script></body></html>
